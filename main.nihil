@@ -1,0 +1,31 @@
+total(valores = [0]) {
+    soma = 0;
+    indice = 0;
+    * indice < #valores {
+        soma = soma + valores[indice];
+        indice = indice + 1;
+    }
+    : soma;
+}
+
+// Edite esta lista com as páginas lidas em cada dia.
+paginas = [12, 8, 20, 10];
+meta = 60;
+lidas = total(paginas);
+
+>> "Resumo de leituras\n";
+>> "Dias registrados: ";
+>> #paginas;
+>> "\nPáginas lidas: ";
+>> lidas;
+>> "\nMeta de páginas: ";
+>> meta;
+>> "\n";
+
+lidas >= meta {
+    >> "Meta atingida!\n";
+} || {
+    >> "Faltam ";
+    >> (meta - lidas);
+    >> " páginas para a meta.\n";
+}
